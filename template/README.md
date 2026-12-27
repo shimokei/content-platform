@@ -22,6 +22,9 @@
    python3 -m http.server 8000   # http://localhost:8000
    ```
 3. コミットして `main` へ push する → GitHub Actions が自動でチェック＆Pagesへ公開する。
+   **キャッシュ対策（標準）**：JS/CSS の資産URLには `?v=連番` を付け、公開を更新するたびに
+   値を上げる（例：`assets/game.js?v=2`）。あわせて head の抑制meta
+   （`Cache-Control: no-cache` 等）も標準で入れてある。ブラウザに旧版が残る事故を防ぐため。
 4. ハブ（content-platform）の `assets/items.json` に、このプロダクトのURLを登録すると
    ハブのトップ一覧に載る。
 
