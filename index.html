@@ -42,7 +42,8 @@
         return;
       }
       list.innerHTML = items.map(function (it) {
-        return '<a class="cp-card-link" href="items/' + encodeURIComponent(it.slug) + '/">' +
+        var href = it.url ? it.url : ("items/" + encodeURIComponent(it.slug) + "/");
+        return '<a class="cp-card-link" href="' + escapeHtml(href) + '">' +
           '<article class="cp-card">' +
           '<span class="cp-tag">' + escapeHtml(it.type || "コンテンツ") + "</span>" +
           '<span class="cp-meta">' + escapeHtml(it.date || "") + "</span>" +

@@ -2,7 +2,8 @@
 """content-platform 簡易チェック（CIでもローカルでも使う）。
 
 - assets/items.json が正しいJSONで、items がリストであること
-- 登録された各 slug に対応する items/<slug>/index.html が存在すること
+- url を持つエントリ（別リポジトリのプロダクト）は url が https であること
+- url を持たないエントリは items/<slug>/index.html が存在すること
 - トップページ index.html が存在すること
 - 各生成物ページが共通CSSと計測スクリプトを参照していること（警告のみ）
 
@@ -50,6 +51,12 @@ def main() -> int:
         for key in ("title", "description", "type", "date"):
             if not it.get(key):
                 warnings.append(f"{slug}: items.json に {key} がありません")
+        url = it.get("url", "")
+        if url:
+            # 別リポジトリで公開しているプロダクト: ローカルにページは無い
+            if not url.startswith("https://"):
+                errors.append(f"{slug}: url は https で始めてください: {url}")
+            continue
         page = ROOT / "items" / slug / "index.html"
         if not page.exists():
             errors.append(f"items/{slug}/index.html がありません")
